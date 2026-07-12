@@ -1,0 +1,2148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glosario de Informática y Telecomunicaciones</title>
+    
+    <!-- Bootstrap 5 CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.3/font/bootstrap-icons.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ===== ESTILOS PERSONALIZADOS ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0e17;
+            color: #e4e7ec;
+            min-height: 100vh;
+            padding: 20px 0 60px 0;
+        }
+
+        /* HEADER PRINCIPAL */
+        .header-glosario {
+            background: linear-gradient(135deg, #0f1a2b 0%, #1a2a3f 100%);
+            border-bottom: 3px solid #00d4ff;
+            padding: 30px 0 25px 0;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px rgba(0, 212, 255, 0.15);
+        }
+
+        .header-glosario h1 {
+            font-weight: 700;
+            font-size: 2.5rem;
+            color: #ffffff;
+            text-shadow: 0 0 40px rgba(0, 212, 255, 0.3);
+            letter-spacing: -0.5px;
+        }
+
+        .header-glosario h1 i {
+            color: #00d4ff;
+            margin-right: 12px;
+        }
+
+        /* ===== TARJETA DE DATOS DEL ESTUDIANTE ===== */
+        .student-card {
+            background: linear-gradient(135deg, #111d2e 0%, #0f1a2b 100%);
+            border: 1px solid #1a2a3f;
+            border-radius: 16px;
+            padding: 20px 25px;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .student-card:hover {
+            border-color: #2a4a6f;
+            box-shadow: 0 4px 20px rgba(0, 212, 255, 0.08);
+        }
+
+        /* Logo de la universidad */
+        .student-logo {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: #1a2a3f;
+            border: 2px solid #00d4ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .student-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 10px;
+        }
+
+        .student-logo i {
+            font-size: 2.5rem;
+            color: #4a7a9f;
+        }
+
+        .student-info {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .student-info .student-name {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #ffffff;
+            margin-bottom: 2px;
+        }
+
+        .student-info .student-detail {
+            color: #8899b4;
+            font-size: 0.9rem;
+            margin-bottom: 2px;
+        }
+
+        .student-info .student-detail i {
+            color: #4a7a9f;
+            width: 20px;
+            margin-right: 6px;
+        }
+
+        .student-info .student-university {
+            color: #00d4ff;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        /* ===== MODAL ===== */
+        .modal-content {
+            background: #0f1a2b;
+            color: #e4e7ec;
+            border: 1px solid #1a2a3f;
+            border-radius: 16px;
+        }
+
+        .modal-header {
+            border-bottom: 1px solid #1a2a3f;
+        }
+
+        .modal-header .btn-close {
+            filter: invert(1);
+        }
+
+        .modal-footer {
+            border-top: 1px solid #1a2a3f;
+        }
+
+        .modal-body .form-label {
+            color: #8899b4;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .modal-body .form-control {
+            background: #0a0e17;
+            border: 1px solid #1a2a3f;
+            color: #e4e7ec;
+            border-radius: 10px;
+            padding: 10px 16px;
+        }
+
+        .modal-body .form-control:focus {
+            border-color: #00d4ff;
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.1);
+            background: #0a0e17;
+        }
+
+        .modal-body .form-control::placeholder {
+            color: #3a4a5f;
+        }
+
+        /* Vista previa del logo en el modal */
+        .logo-preview {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 2px solid #1a2a3f;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: #0a0e17;
+            margin-top: 8px;
+        }
+
+        .logo-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 8px;
+        }
+
+        .logo-preview i {
+            font-size: 2rem;
+            color: #4a7a9f;
+        }
+
+        .btn-primary-custom {
+            background: #00d4ff;
+            border: none;
+            color: #0a0e17;
+            font-weight: 600;
+            padding: 10px 30px;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary-custom:hover {
+            background: #00b8e6;
+            transform: scale(1.02);
+            color: #0a0e17;
+        }
+
+        .btn-secondary-custom {
+            background: transparent;
+            border: 1px solid #2a3a4f;
+            color: #8899b4;
+            padding: 10px 30px;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary-custom:hover {
+            background: #1a2a3f;
+            color: #ffffff;
+        }
+
+        /* BARRA DE BÚSQUEDA */
+        .search-wrapper {
+            max-width: 600px;
+            margin: 0 auto 25px auto;
+        }
+
+        .search-wrapper .input-group {
+            background: #141e2b;
+            border-radius: 50px;
+            border: 1px solid #2a3a4f;
+            transition: all 0.3s ease;
+        }
+
+        .search-wrapper .input-group:focus-within {
+            border-color: #00d4ff;
+            box-shadow: 0 0 25px rgba(0, 212, 255, 0.15);
+        }
+
+        .search-wrapper .form-control {
+            background: transparent;
+            border: none;
+            color: #e4e7ec;
+            padding: 14px 24px;
+            font-size: 1rem;
+        }
+
+        .search-wrapper .form-control::placeholder {
+            color: #5a6f88;
+            font-weight: 300;
+        }
+
+        .search-wrapper .form-control:focus {
+            box-shadow: none;
+            background: transparent;
+        }
+
+        .search-wrapper .input-group-text {
+            background: transparent;
+            border: none;
+            color: #5a6f88;
+            padding-right: 20px;
+        }
+
+        .search-wrapper .btn-search {
+            background: #00d4ff;
+            border: none;
+            color: #0a0e17;
+            font-weight: 600;
+            padding: 10px 28px;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+
+        .search-wrapper .btn-search:hover {
+            background: #00b8e6;
+            transform: scale(1.02);
+        }
+
+        .result-counter {
+            color: #8899b4;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        .result-counter span {
+            color: #00d4ff;
+            font-weight: 600;
+        }
+
+        /* ACORDEONES */
+        .accordion {
+            --bs-accordion-bg: #0f1a2b;
+            --bs-accordion-border-color: #1a2a3f;
+            --bs-accordion-btn-bg: #0f1a2b;
+            --bs-accordion-btn-color: #e4e7ec;
+            --bs-accordion-active-bg: #1a2a3f;
+            --bs-accordion-active-color: #00d4ff;
+            --bs-accordion-btn-focus-border-color: #00d4ff;
+            --bs-accordion-btn-focus-box-shadow: 0 0 0 0.25rem rgba(0, 212, 255, 0.25);
+        }
+
+        .accordion-item {
+            border: 1px solid #1a2a3f;
+            margin-bottom: 10px;
+            border-radius: 12px !important;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .accordion-item:hover {
+            border-color: #2a4a6f;
+        }
+
+        .accordion-button {
+            font-weight: 600;
+            font-size: 1.3rem;
+            padding: 18px 24px;
+            background: #0f1a2b;
+            color: #e4e7ec;
+            letter-spacing: 0.5px;
+        }
+
+        .accordion-button:not(.collapsed) {
+            background: #142233;
+            color: #00d4ff;
+            box-shadow: inset 0 -1px 0 #1a2a3f;
+        }
+
+        .accordion-button::after {
+            filter: brightness(0.8);
+        }
+
+        .accordion-button:not(.collapsed)::after {
+            filter: brightness(1);
+        }
+
+        .accordion-body {
+            background: #0d1624;
+            padding: 10px 10px 20px 10px;
+        }
+
+        /* TARJETAS DE TÉRMINOS */
+        .term-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 16px;
+        }
+
+        .term-card {
+            background: #111d2e;
+            border: 1px solid #1a2a3f;
+            border-radius: 12px;
+            padding: 18px 20px;
+            padding-right: 45px;
+            transition: all 0.3s ease;
+            height: 100%;
+            position: relative;
+        }
+
+        .term-card:hover {
+            background: #162235;
+            border-color: #2a4a6f;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .term-card .term-name {
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: #00d4ff;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .term-card .term-name i {
+            font-size: 0.9rem;
+            color: #4a7a9f;
+        }
+
+        .term-card .term-definition {
+            font-size: 0.92rem;
+            color: #b0c4d8;
+            line-height: 1.5;
+            margin-bottom: 4px;
+        }
+
+        .term-card .term-function {
+            font-size: 0.88rem;
+            color: #7a9ab8;
+            line-height: 1.5;
+            padding-left: 4px;
+        }
+
+        .term-card .term-function i {
+            color: #4a7a9f;
+            margin-right: 6px;
+            font-size: 0.8rem;
+        }
+
+        /* ===== BOTÓN ELIMINAR ===== */
+        .btn-delete-term {
+            position: absolute;
+            top: 10px;
+            right: 12px;
+            background: transparent;
+            border: none;
+            color: #5a6f88;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            padding: 4px 8px;
+            border-radius: 6px;
+            opacity: 0;
+            z-index: 10;
+        }
+
+        .term-card:hover .btn-delete-term {
+            opacity: 1;
+        }
+
+        .btn-delete-term:hover {
+            color: #ff4757;
+            background: rgba(255, 71, 87, 0.15);
+            transform: scale(1.2);
+        }
+
+        .badge-letter {
+            background: #1a2a3f;
+            color: #8899b4;
+            font-weight: 400;
+            font-size: 0.75rem;
+            padding: 3px 10px;
+            border-radius: 20px;
+            margin-left: 10px;
+        }
+
+        .term-card.hidden {
+            display: none !important;
+        }
+
+        .term-card.eliminado {
+            display: none !important;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 50px 20px;
+            color: #5a6f88;
+        }
+
+        .no-results i {
+            font-size: 3rem;
+            color: #2a3a4f;
+            margin-bottom: 15px;
+        }
+
+        /* FOOTER */
+        .footer-glosario {
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid #1a2a3f;
+            color: #5a6f88;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+        .footer-glosario a {
+            color: #00d4ff;
+            text-decoration: none;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 576px) {
+            .header-glosario h1 {
+                font-size: 1.8rem;
+            }
+            
+            .term-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .accordion-button {
+                font-size: 1.1rem;
+                padding: 14px 18px;
+            }
+
+            .student-card {
+                flex-direction: column;
+                text-align: center;
+                padding: 20px;
+            }
+
+            .student-info {
+                text-align: center;
+            }
+
+            .student-logo {
+                width: 70px;
+                height: 70px;
+            }
+
+            .btn-delete-term {
+                opacity: 1;
+                top: 6px;
+                right: 8px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header class="header-glosario">
+        <div class="container">
+            <div class="text-center">
+                <h1>
+                    <i class="bi bi-book"></i>
+                    Glosario de Informática y Telecomunicaciones
+                </h1>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== CONTENIDO PRINCIPAL ===== -->
+    <div class="container">
+
+        <!-- ========================================== -->
+        <!-- TARJETA DE DATOS DEL ESTUDIANTE           -->
+        <!-- ========================================== -->
+        <div class="student-card" id="studentCard">
+            <!-- Logo de la universidad -->
+            <div class="student-logo" id="studentLogo">
+                <img src="./images.png" alt="Logo UNETI" id="logoImage">
+                <i class="bi bi-building" id="defaultIcon" style="display:none;"></i>
+            </div>
+
+            <!-- Información -->
+            <div class="student-info" id="studentInfo">
+                <div class="student-detail" id="displayUniversity">
+                    <i class="bi bi-building"></i> <span class="student-university" id="displayUniversityName">Universidad Nacional Experimental de las Telecomunicaciones e Informática (UNETI)</span>
+                </div>
+                <div class="student-detail" id="displayCareer">
+                    <i class="bi bi-mortarboard"></i> Alumno: Jeferson R. Álvarez G.
+                </div>
+                <div class="student-detail" id="displayId">
+                    <i class="bi bi-credit-card"></i> C.I: 32.040.077
+                </div>
+                 <div class="student-detail" id="displayId">
+                    <i class="bi bi-credit-card"></i>Profesor: José Rafael Flores
+                </div>
+                <div class="student-detail" id="displayWork">
+                    <i class="bi bi-briefcase"></i> Trabajo: Glosario de Términos
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- MODAL PARA EDITAR DATOS (oculto)           -->
+        <!-- ========================================== -->
+        <div class="modal fade" id="editDataModal" tabindex="-1" aria-labelledby="editDataModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="editDataModalLabel" style="color:#00d4ff;">
+                        </h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <form id="editDataForm">
+                            <div class="row g-4">
+                                <!-- Columna izquierda -->
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="inputName" class="form-label">
+                                            <i class="bi bi-person me-1"></i> Nombre completo
+                                        </label>
+                                        <input type="text" class="form-control" id="inputName" 
+                                               placeholder="Ej: Jeferson R. Álvarez G." value="Jeferson R. Álvarez G.">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="inputUniversity" class="form-label">
+                                            <i class="bi bi-building me-1"></i> Universidad
+                                        </label>
+                                        <input type="text" class="form-control" id="inputUniversity" 
+                                               placeholder="Ej: UNETI" value="Universidad Nacional Experimental de las Telecomunicaciones e Informática (UNETI)">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="inputId" class="form-label">
+                                            <i class="bi bi-credit-card me-1"></i> Cédula de Identidad
+                                        </label>
+                                        <input type="text" class="form-control" id="inputId" 
+                                               placeholder="Ej: 32.040.077" value="32.040.077">
+                                    </div>
+                                </div>
+                                <!-- Columna derecha -->
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="inputWork" class="form-label">
+                                            <i class="bi bi-briefcase me-1"></i> Trabajo / Proyecto
+                                        </label>
+                                        <input type="text" class="form-control" id="inputWork" 
+                                               placeholder="Ej: Glosario de Términos" value="Glosario de Términos">
+                                    </div>
+                                     <div class="mb-3">
+                                        <label for="inputWork" class="form-label">
+                                            <i class="bi bi-briefcase me-1"></i> Trabajo / Proyecto
+                                        </label>
+                                        <input type="text" class="form-control" id="inputWork" 
+                                               placeholder="Ej: Glosario de Términos" value="Glosario de Términos">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="inputLogoUrl" class="form-label">
+                                            <i class="bi bi-image me-1"></i> URL del logo (imagen)
+                                        </label>
+                                        <input type="url" class="form-control" id="inputLogoUrl" 
+                                               placeholder="https://ejemplo.com/logo-uneti.png">
+                                        <small class="text-muted" style="font-size:0.75rem; color:#5a6f88 !important;">
+                                            Deja vacío para usar el logo local (images.png).
+                                        </small>
+                                    </div>
+                                    <!-- Vista previa del logo -->
+                                    <div class="mt-2">
+                                        <label class="form-label" style="color:#8899b4; font-size:0.85rem;">
+                                            <i class="bi bi-eye me-1"></i> Vista previa del logo
+                                        </label>
+                                        <div class="logo-preview" id="logoPreview">
+                                            <img src="./images.png" alt="Logo UNETI">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary-custom" data-bs-dismiss="modal">
+                            <i class="bi bi-x-circle me-1"></i> Cancelar
+                        </button>
+                        <button type="button" class="btn btn-primary-custom" id="btnSaveData">
+                            <i class="bi bi-check-circle me-1"></i> Guardar cambios
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+        <!-- ===== ACORDEONES POR LETRA ===== -->
+        <div class="accordion" id="glosarioAccordion">
+
+            <!-- ========================================= -->
+            <!-- LETRA A -->
+            <!-- ========================================= -->
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseA" aria-expanded="true">
+                        <i class="bi bi-a-circle me-2" style="color:#00d4ff;"></i> Letra A
+                        <span class="badge-letter">4 términos</span>
+                    </button>
+                </h2>
+                <div id="collapseA" class="accordion-collapse collapse show" data-bs-parent="#glosarioAccordion">
+                    <div class="accordion-body">
+                        <div class="term-grid" data-letter="A">
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-cpu"></i> AI (Inteligencia Artificial)</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Rama de la informática que crea sistemas capaces de realizar tareas que requieren inteligencia humana.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Automatizar procesos, reconocer patrones y tomar decisiones basadas en datos.</div>
+                                <button class="btn-delete-term" data-term="AI (Inteligencia Artificial)" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-cloud"></i> API (Application Programming Interface)</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Conjunto de reglas que permite la comunicación entre diferentes aplicaciones de software.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Facilitar la integración y el intercambio de datos entre sistemas.</div>
+                                <button class="btn-delete-term" data-term="API (Application Programming Interface)" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-wifi"></i> AR (Realidad Aumentada)</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Tecnología que superpone información digital (imágenes, sonidos) sobre el mundo real.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Mejorar la percepción del usuario agregando contenido interactivo en tiempo real.</div>
+                                <button class="btn-delete-term" data-term="AR (Realidad Aumentada)" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-shield-lock"></i> AES (Advanced Encryption Standard)</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Algoritmo de cifrado simétrico utilizado para proteger datos sensibles.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Garantizar la confidencialidad de la información mediante encriptación.</div>
+                                <button class="btn-delete-term" data-term="AES (Advanced Encryption Standard)" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================= -->
+            <!-- LETRA B -->
+            <!-- ========================================= -->
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseB" aria-expanded="false">
+                        <i class="bi bi-b-circle me-2" style="color:#00d4ff;"></i> Letra B
+                        <span class="badge-letter">4 términos</span>
+                    </button>
+                </h2>
+                <div id="collapseB" class="accordion-collapse collapse" data-bs-parent="#glosarioAccordion">
+                    <div class="accordion-body">
+                        <div class="term-grid" data-letter="B">
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-hdd-stack"></i> Big Data</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Conjunto de datos masivos que no pueden ser procesados con herramientas tradicionales.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Analizar grandes volúmenes de datos para extraer información valiosa.</div>
+                                <button class="btn-delete-term" data-term="Big Data" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-layers"></i> Blockchain</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Tecnología de registro distribuido que almacena datos en bloques encadenados.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Garantizar transparencia, inmutabilidad y seguridad en transacciones.</div>
+                                <button class="btn-delete-term" data-term="Blockchain" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-broadband"></i> Banda Ancha</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Conexión a internet de alta velocidad que transmite múltiples señales simultáneamente.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Permitir navegación rápida, streaming y descargas de gran tamaño.</div>
+                                <button class="btn-delete-term" data-term="Banda Ancha" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-robot"></i> Bot</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Programa automatizado que ejecuta tareas repetitivas en internet.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Automatizar interacciones, responder consultas y recopilar datos.</div>
+                                <button class="btn-delete-term" data-term="Bot" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================= -->
+            <!-- LETRA C -->
+            <!-- ========================================= -->
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseC" aria-expanded="false">
+                        <i class="bi bi-c-circle me-2" style="color:#00d4ff;"></i> Letra C
+                        <span class="badge-letter">5 términos</span>
+                    </button>
+                </h2>
+                <div id="collapseC" class="accordion-collapse collapse" data-bs-parent="#glosarioAccordion">
+                    <div class="accordion-body">
+                        <div class="term-grid" data-letter="C">
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-cloud-upload"></i> Cloud Computing</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Modelo que ofrece recursos informáticos (servidores, almacenamiento) a través de internet.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Proporcionar escalabilidad, flexibilidad y reducción de costos en infraestructura.</div>
+                                <button class="btn-delete-term" data-term="Cloud Computing" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-shield"></i> Ciberseguridad</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Práctica de proteger sistemas, redes y datos contra ataques digitales.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Salvaguardar la integridad, confidencialidad y disponibilidad de la información.</div>
+                                <button class="btn-delete-term" data-term="Ciberseguridad" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-pci-card"></i> CPU (Unidad Central de Procesamiento)</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Componente principal de una computadora que ejecuta instrucciones de programas.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Procesar datos y controlar las operaciones del sistema.</div>
+                                <button class="btn-delete-term" data-term="CPU (Unidad Central de Procesamiento)" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-boxes"></i> Contenedor (Docker)</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Tecnología que empaqueta aplicaciones y sus dependencias para ejecutarse en cualquier entorno.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Asegurar portabilidad, eficiencia y consistencia en despliegues.</div>
+                                <button class="btn-delete-term" data-term="Contenedor (Docker)" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-code-square"></i> CDN (Content Delivery Network)</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Red de servidores distribuidos para entregar contenido web de manera rápida.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Reducir latencia y mejorar la velocidad de carga de sitios web.</div>
+                                <button class="btn-delete-term" data-term="CDN (Content Delivery Network)" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================= -->
+            <!-- LETRA D -->
+            <!-- ========================================= -->
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseD" aria-expanded="false">
+                        <i class="bi bi-d-circle me-2" style="color:#00d4ff;"></i> Letra D
+                        <span class="badge-letter">4 términos</span>
+                    </button>
+                </h2>
+                <div id="collapseD" class="accordion-collapse collapse" data-bs-parent="#glosarioAccordion">
+                    <div class="accordion-body">
+                        <div class="term-grid" data-letter="D">
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-database"></i> Data Warehouse</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Sistema centralizado que almacena grandes volúmenes de datos históricos.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Facilitar el análisis y la generación de reportes empresariales.</div>
+                                <button class="btn-delete-term" data-term="Data Warehouse" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-device-ssd"></i> DDR (Double Data Rate)</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Tecnología de memoria RAM que transfiere datos en ambos flancos de la señal de reloj.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Aumentar la velocidad y eficiencia de la memoria.</div>
+                                <button class="btn-delete-term" data-term="DDR (Double Data Rate)" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-code-slash"></i> DevOps</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Cultura y prácticas que integran desarrollo (Dev) y operaciones (Ops).</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Acelerar el ciclo de vida del software mediante automatización y colaboración.</div>
+                                <button class="btn-delete-term" data-term="DevOps" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-diagram-3"></i> DNS (Domain Name System)</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Sistema que traduce nombres de dominio (ej. google.com) a direcciones IP.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Facilitar la navegación en internet usando nombres en lugar de números.</div>
+                                <button class="btn-delete-term" data-term="DNS (Domain Name System)" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================= -->
+            <!-- LETRA E -->
+            <!-- ========================================= -->
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseE" aria-expanded="false">
+                        <i class="bi bi-e-circle me-2" style="color:#00d4ff;"></i> Letra E
+                        <span class="badge-letter">4 términos</span>
+                    </button>
+                </h2>
+                <div id="collapseE" class="accordion-collapse collapse" data-bs-parent="#glosarioAccordion">
+                    <div class="accordion-body">
+                        <div class="term-grid" data-letter="E">
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-edge"></i> Edge Computing</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Procesamiento de datos cerca de la fuente de generación (borde de la red).</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Reducir latencia y ancho de banda en aplicaciones IoT y tiempo real.</div>
+                                <button class="btn-delete-term" data-term="Edge Computing" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-envelope"></i> Email (Correo Electrónico)</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Sistema de intercambio de mensajes digitales a través de redes.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Facilitar la comunicación escrita y el envío de archivos.</div>
+                                <button class="btn-delete-term" data-term="Email (Correo Electrónico)" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-encrypt"></i> Encriptación</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Proceso de convertir datos legibles en un código ininteligible sin una clave.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Proteger la privacidad y seguridad de la información.</div>
+                                <button class="btn-delete-term" data-term="Encriptación" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-ethernet"></i> Ethernet</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Tecnología de red para la transmisión de datos en redes locales (LAN).</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Conectar dispositivos en una red mediante cableado estructurado.</div>
+                                <button class="btn-delete-term" data-term="Ethernet" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================= -->
+            <!-- LETRA F -->
+            <!-- ========================================= -->
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseF" aria-expanded="false">
+                        <i class="bi bi-f-circle me-2" style="color:#00d4ff;"></i> Letra F
+                        <span class="badge-letter">3 términos</span>
+                    </button>
+                </h2>
+                <div id="collapseF" class="accordion-collapse collapse" data-bs-parent="#glosarioAccordion">
+                    <div class="accordion-body">
+                        <div class="term-grid" data-letter="F">
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-fan"></i> Firewall</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Dispositivo o software que controla el tráfico de red según reglas de seguridad.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Bloquear accesos no autorizados y proteger redes internas.</div>
+                                <button class="btn-delete-term" data-term="Firewall" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-filetype-js"></i> Framework</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Estructura de trabajo que proporciona herramientas y librerías para desarrollar software.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Acelerar el desarrollo y estandarizar buenas prácticas.</div>
+                                <button class="btn-delete-term" data-term="Framework" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-fs"></i> FS (File System)</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Sistema que organiza y gestiona archivos en dispositivos de almacenamiento.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Permitir la lectura, escritura y manipulación de archivos.</div>
+                                <button class="btn-delete-term" data-term="FS (File System)" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================= -->
+            <!-- LETRA G -->
+            <!-- ========================================= -->
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseG" aria-expanded="false">
+                        <i class="bi bi-g-circle me-2" style="color:#00d4ff;"></i> Letra G
+                        <span class="badge-letter">3 términos</span>
+                    </button>
+                </h2>
+                <div id="collapseG" class="accordion-collapse collapse" data-bs-parent="#glosarioAccordion">
+                    <div class="accordion-body">
+                        <div class="term-grid" data-letter="G">
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-gpu-card"></i> GPU (Unidad de Procesamiento Gráfico)</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Procesador especializado en cálculos paralelos y gráficos.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Acelerar renderizado de gráficos, IA y computación científica.</div>
+                                <button class="btn-delete-term" data-term="GPU (Unidad de Procesamiento Gráfico)" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-globe"></i> Gateway</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Dispositivo que conecta dos redes con diferentes protocolos.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Traducir y encaminar datos entre redes.</div>
+                                <button class="btn-delete-term" data-term="Gateway" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-graph-up"></i> Grafo</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Estructura de datos que representa relaciones entre elementos (nodos y aristas).</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Modelar conexiones en redes, rutas y sistemas recomendación.</div>
+                                <button class="btn-delete-term" data-term="Grafo" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================= -->
+            <!-- LETRA H -->
+            <!-- ========================================= -->
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseH" aria-expanded="false">
+                        <i class="bi bi-h-circle me-2" style="color:#00d4ff;"></i> Letra H
+                        <span class="badge-letter">4 términos</span>
+                    </button>
+                </h2>
+                <div id="collapseH" class="accordion-collapse collapse" data-bs-parent="#glosarioAccordion">
+                    <div class="accordion-body">
+                        <div class="term-grid" data-letter="H">
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-hdd"></i> HDD (Disco Duro)</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Dispositivo de almacenamiento magnético no volátil.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Almacenar datos a largo plazo con gran capacidad a bajo costo.</div>
+                                <button class="btn-delete-term" data-term="HDD (Disco Duro)" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-http"></i> HTML (HyperText Markup Language)</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Lenguaje de marcado para crear páginas web.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Estructurar el contenido de sitios web.</div>
+                                <button class="btn-delete-term" data-term="HTML (HyperText Markup Language)" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-hyperlink"></i> Hypervisor</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Software que crea y ejecuta máquinas virtuales.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Gestionar recursos hardware entre múltiples sistemas operativos.</div>
+                                <button class="btn-delete-term" data-term="Hypervisor" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-hub"></i> Hub</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Dispositivo que conecta múltiples equipos en una red local.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Replicar señales de red a todos los puertos.</div>
+                                <button class="btn-delete-term" data-term="Hub" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================= -->
+            <!-- LETRA I -->
+            <!-- ========================================= -->
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseI" aria-expanded="false">
+                        <i class="bi bi-i-circle me-2" style="color:#00d4ff;"></i> Letra I
+                        <span class="badge-letter">4 términos</span>
+                    </button>
+                </h2>
+                <div id="collapseI" class="accordion-collapse collapse" data-bs-parent="#glosarioAccordion">
+                    <div class="accordion-body">
+                        <div class="term-grid" data-letter="I">
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-cloud-sun"></i> IoT (Internet of Things)</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Red de objetos físicos conectados a internet que recopilan y comparten datos.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Automatizar procesos y obtener información en tiempo real.</div>
+                                <button class="btn-delete-term" data-term="IoT (Internet of Things)" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-laptop"></i> IPS (Sistema de Prevención de Intrusiones)</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Sistema que monitorea el tráfico de red para detectar y prevenir ataques.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Bloquear amenazas en tiempo real.</div>
+                                <button class="btn-delete-term" data-term="IPS (Sistema de Prevención de Intrusiones)" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-infinity"></i> Intranet</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Red privada dentro de una organización que usa tecnologías web.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Compartir información y recursos internos de forma segura.</div>
+                                <button class="btn-delete-term" data-term="Intranet" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-ip"></i> IP (Protocolo de Internet)</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Conjunto de reglas que permiten el enrutamiento de datos en internet.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Asignar direcciones únicas a dispositivos para su identificación.</div>
+                                <button class="btn-delete-term" data-term="IP (Protocolo de Internet)" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================= -->
+            <!-- LETRA J -->
+            <!-- ========================================= -->
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseJ" aria-expanded="false">
+                        <i class="bi bi-j-circle me-2" style="color:#00d4ff;"></i> Letra J
+                        <span class="badge-letter">3 términos</span>
+                    </button>
+                </h2>
+                <div id="collapseJ" class="accordion-collapse collapse" data-bs-parent="#glosarioAccordion">
+                    <div class="accordion-body">
+                        <div class="term-grid" data-letter="J">
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-filetype-js"></i> JavaScript</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Lenguaje de programación interpretado, orientado a objetos.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Dotar de interactividad y dinamismo a páginas web.</div>
+                                <button class="btn-delete-term" data-term="JavaScript" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-json"></i> JSON (JavaScript Object Notation)</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Formato ligero de intercambio de datos, fácil de leer y escribir.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Transmitir datos estructurados entre servidores y clientes.</div>
+                                <button class="btn-delete-term" data-term="JSON (JavaScript Object Notation)" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-router"></i> Jitter</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Variación en el tiempo de llegada de paquetes en una red.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Medir calidad de servicio en comunicaciones en tiempo real.</div>
+                                <button class="btn-delete-term" data-term="Jitter" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================= -->
+            <!-- LETRA K -->
+            <!-- ========================================= -->
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseK" aria-expanded="false">
+                        <i class="bi bi-k-circle me-2" style="color:#00d4ff;"></i> Letra K
+                        <span class="badge-letter">3 términos</span>
+                    </button>
+                </h2>
+                <div id="collapseK" class="accordion-collapse collapse" data-bs-parent="#glosarioAccordion">
+                    <div class="accordion-body">
+                        <div class="term-grid" data-letter="K">
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-key"></i> Kubernetes</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Plataforma open-source para orquestar contenedores de aplicaciones.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Automatizar despliegue, escalado y gestión de contenedores.</div>
+                                <button class="btn-delete-term" data-term="Kubernetes" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-keyboard"></i> Kernel</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Núcleo del sistema operativo que gestiona recursos hardware y software.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Gestionar memoria, procesos y comunicación entre dispositivos.</div>
+                                <button class="btn-delete-term" data-term="Kernel" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-kanban"></i> Kanban</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Método ágil para gestionar flujos de trabajo de manera visual.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Mejorar la eficiencia y seguimiento de tareas en equipos.</div>
+                                <button class="btn-delete-term" data-term="Kanban" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================= -->
+            <!-- LETRA L -->
+            <!-- ========================================= -->
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseL" aria-expanded="false">
+                        <i class="bi bi-l-circle me-2" style="color:#00d4ff;"></i> Letra L
+                        <span class="badge-letter">3 términos</span>
+                    </button>
+                </h2>
+                <div id="collapseL" class="accordion-collapse collapse" data-bs-parent="#glosarioAccordion">
+                    <div class="accordion-body">
+                        <div class="term-grid" data-letter="L">
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-lan"></i> LAN (Red de Área Local)</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Red que conecta dispositivos en un área geográfica limitada.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Compartir recursos y datos entre usuarios cercanos.</div>
+                                <button class="btn-delete-term" data-term="LAN (Red de Área Local)" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-lightbulb"></i> LED (Diodo Emisor de Luz)</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Componente electrónico que emite luz cuando recibe corriente.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Indicar estados en dispositivos y retroiluminar pantallas.</div>
+                                <button class="btn-delete-term" data-term="LED (Diodo Emisor de Luz)" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-link"></i> Link (Enlace)</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Conexión física o lógica entre dos nodos de una red.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Transmitir datos entre dispositivos.</div>
+                                <button class="btn-delete-term" data-term="Link (Enlace)" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================= -->
+            <!-- LETRA M -->
+            <!-- ========================================= -->
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseM" aria-expanded="false">
+                        <i class="bi bi-m-circle me-2" style="color:#00d4ff;"></i> Letra M
+                        <span class="badge-letter">4 términos</span>
+                    </button>
+                </h2>
+                <div id="collapseM" class="accordion-collapse collapse" data-bs-parent="#glosarioAccordion">
+                    <div class="accordion-body">
+                        <div class="term-grid" data-letter="M">
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-memory"></i> Memoria RAM</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Memoria volátil de acceso aleatorio que almacena datos temporales.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Permite al procesador acceder rápidamente a datos e instrucciones.</div>
+                                <button class="btn-delete-term" data-term="Memoria RAM" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-motherboard"></i> Motherboard (Placa Base)</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Componente principal que conecta todos los elementos del ordenador.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Comunicar y alimentar CPU, RAM, discos y periféricos.</div>
+                                <button class="btn-delete-term" data-term="Motherboard (Placa Base)" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-ml"></i> Machine Learning</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Subcampo de IA que permite a sistemas aprender de datos.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Crear modelos predictivos y automatizar decisiones complejas.</div>
+                                <button class="btn-delete-term" data-term="Machine Learning" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-megaphone"></i> MPLS (Multiprotocol Label Switching)</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Mecanismo de enrutamiento que utiliza etiquetas para reenviar paquetes.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Mejorar velocidad y calidad en redes empresariales.</div>
+                                <button class="btn-delete-term" data-term="MPLS (Multiprotocol Label Switching)" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================= -->
+            <!-- LETRA N -->
+            <!-- ========================================= -->
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseN" aria-expanded="false">
+                        <i class="bi bi-n-circle me-2" style="color:#00d4ff;"></i> Letra N
+                        <span class="badge-letter">3 términos</span>
+                    </button>
+                </h2>
+                <div id="collapseN" class="accordion-collapse collapse" data-bs-parent="#glosarioAccordion">
+                    <div class="accordion-body">
+                        <div class="term-grid" data-letter="N">
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-nvme"></i> NVMe (Non-Volatile Memory Express)</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Protocolo de comunicación para discos SSD de alta velocidad.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Ofrecer latencia ultra baja y mayor rendimiento en almacenamiento.</div>
+                                <button class="btn-delete-term" data-term="NVMe (Non-Volatile Memory Express)" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-node"></i> Nodo (Node)</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Punto de conexión en una red, puede ser dispositivo o datos.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Enviar, recibir y procesar información en la red.</div>
+                                <button class="btn-delete-term" data-term="Nodo (Node)" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-npm"></i> NPM (Node Package Manager)</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Gestor de paquetes para el entorno Node.js.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Instalar y gestionar librerías y dependencias.</div>
+                                <button class="btn-delete-term" data-term="NPM (Node Package Manager)" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================= -->
+            <!-- LETRA O -->
+            <!-- ========================================= -->
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseO" aria-expanded="false">
+                        <i class="bi bi-o-circle me-2" style="color:#00d4ff;"></i> Letra O
+                        <span class="badge-letter">4 términos</span>
+                    </button>
+                </h2>
+                <div id="collapseO" class="accordion-collapse collapse" data-bs-parent="#glosarioAccordion">
+                    <div class="accordion-body">
+                        <div class="term-grid" data-letter="O">
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-ubuntu"></i> Open Source</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Modelo de desarrollo donde el código fuente está disponible públicamente.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Fomentar colaboración, transparencia y personalización.</div>
+                                <button class="btn-delete-term" data-term="Open Source" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-optical"></i> OSPF (Open Shortest Path First)</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Protocolo de enrutamiento basado en el estado de enlace.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Calcular la ruta más corta para enviar datos en redes IP.</div>
+                                <button class="btn-delete-term" data-term="OSPF (Open Shortest Path First)" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-optical-audio"></i> Optical Fiber (Fibra Óptica)</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Medio de transmisión que usa pulsos de luz para enviar datos.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Proporcionar alta velocidad y gran ancho de banda.</div>
+                                <button class="btn-delete-term" data-term="Optical Fiber (Fibra Óptica)" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-ov"></i> Overlay Network</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Red virtual construida sobre otra red física existente.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Añadir funcionalidades y seguridad a redes subyacentes.</div>
+                                <button class="btn-delete-term" data-term="Overlay Network" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================= -->
+            <!-- LETRA P -->
+            <!-- ========================================= -->
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseP" aria-expanded="false">
+                        <i class="bi bi-p-circle me-2" style="color:#00d4ff;"></i> Letra P
+                        <span class="badge-letter">4 términos</span>
+                    </button>
+                </h2>
+                <div id="collapseP" class="accordion-collapse collapse" data-bs-parent="#glosarioAccordion">
+                    <div class="accordion-body">
+                        <div class="term-grid" data-letter="P">
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-pci-card"></i> PCIe (Peripheral Component Interconnect Express)</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Interfaz de alta velocidad para conectar componentes a la placa base.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Conectar GPU, SSD y tarjetas de expansión.</div>
+                                <button class="btn-delete-term" data-term="PCIe (Peripheral Component Interconnect Express)" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-phone"></i> Proxy</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Servidor intermediario entre usuarios y servicios de internet.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Mejorar seguridad, privacidad y rendimiento.</div>
+                                <button class="btn-delete-term" data-term="Proxy" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-python"></i> Python</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Lenguaje de programación de alto nivel, interpretado y versátil.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Desarrollo web, data science, IA y automatización.</div>
+                                <button class="btn-delete-term" data-term="Python" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-puzzle"></i> Plugin</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Módulo que añade funcionalidades específicas a un software.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Extender capacidades sin modificar el núcleo.</div>
+                                <button class="btn-delete-term" data-term="Plugin" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================= -->
+            <!-- LETRA Q -->
+            <!-- ========================================= -->
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseQ" aria-expanded="false">
+                        <i class="bi bi-q-circle me-2" style="color:#00d4ff;"></i> Letra Q
+                        <span class="badge-letter">3 términos</span>
+                    </button>
+                </h2>
+                <div id="collapseQ" class="accordion-collapse collapse" data-bs-parent="#glosarioAccordion">
+                    <div class="accordion-body">
+                        <div class="term-grid" data-letter="Q">
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-qr-code"></i> QoS (Quality of Service)</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Mecanismo que gestiona recursos de red para garantizar rendimiento.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Priorizar tráfico crítico como VoIP o video.</div>
+                                <button class="btn-delete-term" data-term="QoS (Quality of Service)" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-queue"></i> Queue (Cola)</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Estructura de datos FIFO (primero en entrar, primero en salir).</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Gestionar tareas y mensajes en sistemas.</div>
+                                <button class="btn-delete-term" data-term="Queue (Cola)" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-question-lg"></i> Query (Consulta)</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Petición de información a una base de datos.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Recuperar, insertar, actualizar o eliminar datos.</div>
+                                <button class="btn-delete-term" data-term="Query (Consulta)" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================= -->
+            <!-- LETRA R -->
+            <!-- ========================================= -->
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseR" aria-expanded="false">
+                        <i class="bi bi-r-circle me-2" style="color:#00d4ff;"></i> Letra R
+                        <span class="badge-letter">4 términos</span>
+                    </button>
+                </h2>
+                <div id="collapseR" class="accordion-collapse collapse" data-bs-parent="#glosarioAccordion">
+                    <div class="accordion-body">
+                        <div class="term-grid" data-letter="R">
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-router"></i> Router</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Dispositivo que interconecta redes y enruta paquetes de datos.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Enviar datos entre diferentes redes de manera eficiente.</div>
+                                <button class="btn-delete-term" data-term="Router" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-rainbow"></i> RAID (Redundant Array of Independent Disks)</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Técnica que combina múltiples discos para mejorar rendimiento o redundancia.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Proteger datos y/o acelerar acceso a discos.</div>
+                                <button class="btn-delete-term" data-term="RAID (Redundant Array of Independent Disks)" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-react"></i> React</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Librería JavaScript para construir interfaces de usuario interactivas.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Desarrollar aplicaciones web SPA de alto rendimiento.</div>
+                                <button class="btn-delete-term" data-term="React" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-rss"></i> RSS (Really Simple Syndication)</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Formato de distribución de contenidos web actualizados.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Suscribirse a actualizaciones de sitios web.</div>
+                                <button class="btn-delete-term" data-term="RSS (Really Simple Syndication)" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================= -->
+            <!-- LETRA S -->
+            <!-- ========================================= -->
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseS" aria-expanded="false">
+                        <i class="bi bi-s-circle me-2" style="color:#00d4ff;"></i> Letra S
+                        <span class="badge-letter">4 términos</span>
+                    </button>
+                </h2>
+                <div id="collapseS" class="accordion-collapse collapse" data-bs-parent="#glosarioAccordion">
+                    <div class="accordion-body">
+                        <div class="term-grid" data-letter="S">
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-server"></i> Servidor</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Computadora que proporciona servicios, datos o recursos a otras (clientes).</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Gestionar peticiones y entregar información.</div>
+                                <button class="btn-delete-term" data-term="Servidor" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-shield-check"></i> SSL/TLS (Secure Sockets Layer / Transport Layer Security)</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Protocolos de seguridad que cifran comunicaciones en internet.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Proteger datos sensibles durante la transmisión.</div>
+                                <button class="btn-delete-term" data-term="SSL/TLS (Secure Sockets Layer / Transport Layer Security)" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-sd-card"></i> SSD (Solid State Drive)</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Dispositivo de almacenamiento sin partes móviles que usa memoria flash.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Ofrecer alta velocidad y bajo consumo energético.</div>
+                                <button class="btn-delete-term" data-term="SSD (Solid State Drive)" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-substack"></i> Subnet (Subred)</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> División lógica de una red IP en segmentos más pequeños.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Mejorar organización, seguridad y rendimiento.</div>
+                                <button class="btn-delete-term" data-term="Subnet (Subred)" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================= -->
+            <!-- LETRA T -->
+            <!-- ========================================= -->
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseT" aria-expanded="false">
+                        <i class="bi bi-t-circle me-2" style="color:#00d4ff;"></i> Letra T
+                        <span class="badge-letter">4 términos</span>
+                    </button>
+                </h2>
+                <div id="collapseT" class="accordion-collapse collapse" data-bs-parent="#glosarioAccordion">
+                    <div class="accordion-body">
+                        <div class="term-grid" data-letter="T">
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-tcp"></i> TCP/IP</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Conjunto de protocolos fundamentales para la comunicación en internet.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Asegurar transmisión confiable de datos entre dispositivos.</div>
+                                <button class="btn-delete-term" data-term="TCP/IP" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-terminal"></i> Terminal</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Interfaz de línea de comandos para interactuar con el sistema.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Ejecutar comandos y administrar sistemas.</div>
+                                <button class="btn-delete-term" data-term="Terminal" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-tor"></i> Tor</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Red de comunicaciones anónima que enruta tráfico a través de múltiples capas.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Proteger privacidad y evadir censura.</div>
+                                <button class="btn-delete-term" data-term="Tor" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-type"></i> TypeScript</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Superset de JavaScript que añade tipado estático.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Mejorar mantenibilidad y detección de errores en código.</div>
+                                <button class="btn-delete-term" data-term="TypeScript" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================= -->
+            <!-- LETRA U -->
+            <!-- ========================================= -->
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseU" aria-expanded="false">
+                        <i class="bi bi-u-circle me-2" style="color:#00d4ff;"></i> Letra U
+                        <span class="badge-letter">3 términos</span>
+                    </button>
+                </h2>
+                <div id="collapseU" class="accordion-collapse collapse" data-bs-parent="#glosarioAccordion">
+                    <div class="accordion-body">
+                        <div class="term-grid" data-letter="U">
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-ubuntu"></i> Ubuntu</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Distribución Linux basada en Debian, orientada a usuarios.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Sistema operativo open-source para servidores y escritorio.</div>
+                                <button class="btn-delete-term" data-term="Ubuntu" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-ui-radios"></i> UI/UX</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Diseño de interfaz y experiencia de usuario en aplicaciones.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Mejorar usabilidad y satisfacción del usuario.</div>
+                                <button class="btn-delete-term" data-term="UI/UX" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-umbrella"></i> Uptime</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Tiempo que un sistema ha estado en funcionamiento sin interrupciones.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Medir la disponibilidad y confiabilidad de servicios.</div>
+                                <button class="btn-delete-term" data-term="Uptime" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================= -->
+            <!-- LETRA V -->
+            <!-- ========================================= -->
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseV" aria-expanded="false">
+                        <i class="bi bi-v-circle me-2" style="color:#00d4ff;"></i> Letra V
+                        <span class="badge-letter">4 términos</span>
+                    </button>
+                </h2>
+                <div id="collapseV" class="accordion-collapse collapse" data-bs-parent="#glosarioAccordion">
+                    <div class="accordion-body">
+                        <div class="term-grid" data-letter="V">
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-vr"></i> VR (Realidad Virtual)</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Tecnología que sumerge al usuario en un entorno simulado.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Crear experiencias inmersivas en juegos y simulaciones.</div>
+                                <button class="btn-delete-term" data-term="VR (Realidad Virtual)" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-virus"></i> Virus</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Software malicioso que se replica y daña sistemas.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Corromper datos, robar información o controlar equipos.</div>
+                                <button class="btn-delete-term" data-term="Virus" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-vm"></i> VM (Máquina Virtual)</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Emulación de un sistema computacional mediante software.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Ejecutar múltiples OS en un mismo hardware.</div>
+                                <button class="btn-delete-term" data-term="VM (Máquina Virtual)" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-vlan"></i> VLAN (Virtual LAN)</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Red local lógica que agrupa dispositivos independientemente de su ubicación.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Segmentar tráfico y mejorar seguridad.</div>
+                                <button class="btn-delete-term" data-term="VLAN (Virtual LAN)" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================= -->
+            <!-- LETRA W -->
+            <!-- ========================================= -->
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseW" aria-expanded="false">
+                        <i class="bi bi-w-circle me-2" style="color:#00d4ff;"></i> Letra W
+                        <span class="badge-letter">3 términos</span>
+                    </button>
+                </h2>
+                <div id="collapseW" class="accordion-collapse collapse" data-bs-parent="#glosarioAccordion">
+                    <div class="accordion-body">
+                        <div class="term-grid" data-letter="W">
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-wifi"></i> WAN (Red de Área Amplia)</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Red que cubre un área geográfica extensa, como ciudades o países.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Conectar redes locales a través de grandes distancias.</div>
+                                <button class="btn-delete-term" data-term="WAN (Red de Área Amplia)" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-web"></i> WebSocket</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Protocolo que permite comunicación bidireccional en tiempo real.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Facilitar aplicaciones como chats y juegos online.</div>
+                                <button class="btn-delete-term" data-term="WebSocket" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-wrench"></i> Workflow</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Secuencia de tareas que conforman un proceso de trabajo.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Optimizar y automatizar flujos de trabajo.</div>
+                                <button class="btn-delete-term" data-term="Workflow" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================= -->
+            <!-- LETRA X -->
+            <!-- ========================================= -->
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseX" aria-expanded="false">
+                        <i class="bi bi-x-circle me-2" style="color:#00d4ff;"></i> Letra X
+                        <span class="badge-letter">3 términos</span>
+                    </button>
+                </h2>
+                <div id="collapseX" class="accordion-collapse collapse" data-bs-parent="#glosarioAccordion">
+                    <div class="accordion-body">
+                        <div class="term-grid" data-letter="X">
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-xbox"></i> XaaS (Everything as a Service)</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Modelo que ofrece servicios de TI a través de internet.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Proporcionar infraestructura, plataformas o software bajo demanda.</div>
+                                <button class="btn-delete-term" data-term="XaaS (Everything as a Service)" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-x-diamond"></i> XML (Extensible Markup Language)</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Lenguaje de marcado para almacenar y transportar datos.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Intercambiar datos estructurados entre sistemas.</div>
+                                <button class="btn-delete-term" data-term="XML (Extensible Markup Language)" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-x-octagon"></i> XSS (Cross-Site Scripting)</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Vulnerabilidad que permite inyectar scripts maliciosos en sitios web.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Robar datos o secuestrar sesiones de usuarios.</div>
+                                <button class="btn-delete-term" data-term="XSS (Cross-Site Scripting)" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================= -->
+            <!-- LETRA Y -->
+            <!-- ========================================= -->
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseY" aria-expanded="false">
+                        <i class="bi bi-y-circle me-2" style="color:#00d4ff;"></i> Letra Y
+                        <span class="badge-letter">3 términos</span>
+                    </button>
+                </h2>
+                <div id="collapseY" class="accordion-collapse collapse" data-bs-parent="#glosarioAccordion">
+                    <div class="accordion-body">
+                        <div class="term-grid" data-letter="Y">
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-youtube"></i> YAML (YAML Ain't Markup Language)</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Formato de serialización de datos legible para humanos.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Configurar aplicaciones y definir archivos de despliegue.</div>
+                                <button class="btn-delete-term" data-term="YAML (YAML Ain't Markup Language)" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-yarn"></i> Yarn</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Gestor de paquetes para JavaScript, alternativo a NPM.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Instalar dependencias de manera rápida y confiable.</div>
+                                <button class="btn-delete-term" data-term="Yarn" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-yin-yang"></i> Yield</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Palabra clave en programación que devuelve un valor y pausa la función.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Crear generadores de valores bajo demanda.</div>
+                                <button class="btn-delete-term" data-term="Yield" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ========================================= -->
+            <!-- LETRA Z -->
+            <!-- ========================================= -->
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseZ" aria-expanded="false">
+                        <i class="bi bi-z-circle me-2" style="color:#00d4ff;"></i> Letra Z
+                        <span class="badge-letter">3 términos</span>
+                    </button>
+                </h2>
+                <div id="collapseZ" class="accordion-collapse collapse" data-bs-parent="#glosarioAccordion">
+                    <div class="accordion-body">
+                        <div class="term-grid" data-letter="Z">
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-zoom-in"></i> Zero Trust</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Modelo de seguridad que no confía en ningún usuario o dispositivo por defecto.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Verificar constantemente el acceso y minimizar riesgos.</div>
+                                <button class="btn-delete-term" data-term="Zero Trust" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-zip"></i> ZIP</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Formato de compresión de archivos que reduce su tamaño.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Almacenar y transferir archivos de manera eficiente.</div>
+                                <button class="btn-delete-term" data-term="ZIP" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                            <div class="term-card">
+                                <div class="term-name"><i class="bi bi-z-wave"></i> Z-Wave</div>
+                                <div class="term-definition"><strong>¿Qué es?</strong> Protocolo de comunicación inalámbrica para automatización del hogar.</div>
+                                <div class="term-function"><i class="bi bi-arrow-right-circle"></i> <strong>Función:</strong> Conectar dispositivos IoT de manera eficiente y segura.</div>
+                                <button class="btn-delete-term" data-term="Z-Wave" title="Eliminar término">
+                                    <i class="bi bi-trash3"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- Fin del accordion -->
+
+        <!-- Footer -->
+        <footer class="footer-glosario">
+            <p>
+                <i class="bi bi-code-slash me-1"></i>
+                Glosario desarrollado con <i class="bi bi-heart-fill" style="color:#00d4ff;"></i> 
+                por <strong>Jeferson R. Álvarez G.</strong> para la UNETI | 
+                <i class="bi bi-github me-1"></i>
+                <a href="#" target="_blank">Actualizado 2025</a>
+            </p>
+        </footer>
+
+    </div><!-- Fin del container -->
+
+    <!-- ===== SCRIPTS ===== -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        (function() {
+            'use strict';
+
+            // ==============================================
+            // 1. ELEMENTOS DEL DOM
+            // ==============================================
+            const searchInput = document.getElementById('searchInput');
+            const searchButton = document.getElementById('searchButton');
+            const termCountSpan = document.getElementById('termCount');
+            const allTermCards = document.querySelectorAll('.term-card');
+
+            // Elementos de datos del estudiante
+            const displayCareer = document.getElementById('displayCareer');
+            const displayUniversityName = document.getElementById('displayUniversityName');
+            const displayId = document.getElementById('displayId');
+            const displayWork = document.getElementById('displayWork');
+            
+            // Elementos del logo
+            const logoImage = document.getElementById('logoImage');
+            const defaultIcon = document.getElementById('defaultIcon');
+
+            // Campos del modal
+            const inputName = document.getElementById('inputName');
+            const inputUniversity = document.getElementById('inputUniversity');
+            const inputId = document.getElementById('inputId');
+            const inputWork = document.getElementById('inputWork');
+            const inputLogoUrl = document.getElementById('inputLogoUrl');
+            const logoPreview = document.getElementById('logoPreview');
+
+            // Botón guardar
+            const btnSaveData = document.getElementById('btnSaveData');
+
+            // ==============================================
+            // 2. FUNCIÓN PARA ACTUALIZAR EL LOGO
+            // ==============================================
+            function updateLogo(url) {
+                if (url && url.trim() !== '') {
+                    logoImage.src = url;
+                    logoImage.style.display = 'block';
+                    defaultIcon.style.display = 'none';
+                    logoPreview.innerHTML = `<img src="${url}" alt="Logo UNETI">`;
+                } else {
+                    logoImage.src = './images.png';
+                    logoImage.style.display = 'block';
+                    defaultIcon.style.display = 'none';
+                    logoPreview.innerHTML = `<img src="./images.png" alt="Logo UNETI">`;
+                }
+            }
+
+            // ==============================================
+            // 3. FUNCIÓN PARA ACTUALIZAR DATOS DEL ESTUDIANTE
+            // ==============================================
+            function updateStudentData() {
+                const name = inputName.value.trim() || 'Jeferson R. Álvarez G.';
+
+                const university = inputUniversity.value.trim() || 'Universidad Nacional Experimental de las Telecomunicaciones e Informática (UNETI)';
+                displayUniversityName.textContent = university;
+
+                const id = inputId.value.trim() || '32.040.077';
+                displayId.innerHTML = `<i class="bi bi-credit-card"></i> C.I: ${id}`;
+
+                const work = inputWork.value.trim() || 'Glosario de Términos';
+                displayWork.innerHTML = `<i class="bi bi-briefcase"></i> Trabajo: ${work}`;
+
+                displayCareer.innerHTML = `<i class="bi bi-mortarboard"></i> Alumno: ${name}`;
+
+                const logoUrl = inputLogoUrl.value.trim();
+                updateLogo(logoUrl);
+            }
+
+            // ==============================================
+            // 4. CARGA DE DATOS GUARDADOS
+            // ==============================================
+            function loadSavedData() {
+                const savedData = localStorage.getItem('glosarioStudentData');
+                if (savedData) {
+                    try {
+                        const data = JSON.parse(savedData);
+                        inputName.value = data.name || 'Jeferson R. Álvarez G.';
+                        inputUniversity.value = data.university || 'Universidad Nacional Experimental de las Telecomunicaciones e Informática (UNETI)';
+                        inputId.value = data.id || '32.040.077';
+                        inputWork.value = data.work || 'Glosario de Términos';
+                        inputLogoUrl.value = data.logoUrl || '';
+                        updateStudentData();
+                    } catch (e) {
+                        console.warn('Error al cargar datos guardados:', e);
+                    }
+                } else {
+                    updateStudentData();
+                }
+            }
+
+            // ==============================================
+            // 5. GUARDAR DATOS
+            // ==============================================
+            function saveStudentData() {
+                const data = {
+                    name: inputName.value.trim(),
+                    university: inputUniversity.value.trim(),
+                    id: inputId.value.trim(),
+                    work: inputWork.value.trim(),
+                    logoUrl: inputLogoUrl.value.trim()
+                };
+                localStorage.setItem('glosarioStudentData', JSON.stringify(data));
+                updateStudentData();
+            }
+
+            // ==============================================
+            // 6. VISTA PREVIA DEL LOGO EN EL MODAL
+            // ==============================================
+            inputLogoUrl.addEventListener('input', function() {
+                const url = this.value.trim();
+                if (url) {
+                    logoPreview.innerHTML = `<img src="${url}" alt="Logo UNETI" onerror="this.parentElement.innerHTML='<i class=\\'bi bi-building\\'></i>';">`;
+                } else {
+                    logoPreview.innerHTML = `<img src="./images.png" alt="Logo UNETI">`;
+                }
+            });
+
+            // ==============================================
+            // 7. EVENTO GUARDAR
+            // ==============================================
+            btnSaveData.addEventListener('click', function() {
+                saveStudentData();
+                const modal = document.getElementById('editDataModal');
+                const modalInstance = bootstrap.Modal.getInstance(modal);
+                if (modalInstance) {
+                    modalInstance.hide();
+                }
+            });
+
+            // ==============================================
+            // 8. FUNCIÓN PARA ACTUALIZAR EL CONTADOR
+            // ==============================================
+            function updateCounter() {
+                const visible = document.querySelectorAll('.term-card:not(.hidden):not(.eliminado)');
+                termCountSpan.textContent = visible.length;
+                updateLetterBadges();
+            }
+
+            // ==============================================
+            // 9. FUNCIÓN PARA ACTUALIZAR BADGES DE LETRAS
+            // ==============================================
+            function updateLetterBadges() {
+                const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+                letters.split('').forEach(letter => {
+                    const grid = document.querySelector(`.term-grid[data-letter="${letter}"]`);
+                    if (grid) {
+                        const visible = grid.querySelectorAll('.term-card:not(.hidden):not(.eliminado)');
+                        const accordionItem = grid.closest('.accordion-item');
+                        if (accordionItem) {
+                            const badge = accordionItem.querySelector('.badge-letter');
+                            if (badge) {
+                                const count = visible.length;
+                                badge.textContent = count + ' término' + (count !== 1 ? 's' : '');
+                            }
+                        }
+                    }
+                });
+            }
+
+            // ==============================================
+            // 10. FILTRADO DEL GLOSARIO (BÚSQUEDA)
+            // ==============================================
+            function filterGlossary() {
+                const searchTerm = searchInput.value.toLowerCase().trim();
+
+                // Ocultar todos primero
+                document.querySelectorAll('.term-card:not(.eliminado)').forEach(card => {
+                    card.classList.add('hidden');
+                });
+
+                if (searchTerm === '') {
+                    // Mostrar todos los que no están eliminados
+                    document.querySelectorAll('.term-card:not(.eliminado)').forEach(card => {
+                        card.classList.remove('hidden');
+                    });
+                    updateCounter();
+                    return;
+                }
+
+                // Mostrar solo los que coinciden con la búsqueda
+                document.querySelectorAll('.term-card:not(.eliminado)').forEach(card => {
+                    const textContent = card.textContent.toLowerCase();
+                    if (textContent.includes(searchTerm)) {
+                        card.classList.remove('hidden');
+                    }
+                });
+
+                updateCounter();
+            }
+
+            // ==============================================
+            // 11. ELIMINAR TÉRMINO
+            // ==============================================
+            function deleteTerm(button) {
+                const card = button.closest('.term-card');
+                const termName = card.querySelector('.term-name').textContent.trim();
+                
+                if (!confirm(`¿Estás seguro de eliminar el término: "${termName}"?`)) {
+                    return;
+                }
+
+                card.classList.add('eliminado');
+                card.classList.add('hidden');
+                button.remove();
+                
+                updateCounter();
+                console.log(`🗑️ Término eliminado: "${termName}"`);
+            }
+
+            // ==============================================
+            // 12. EVENTOS DE BÚSQUEDA
+            // ==============================================
+            searchInput.addEventListener('input', filterGlossary);
+            searchButton.addEventListener('click', filterGlossary);
+            searchInput.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    filterGlossary();
+                }
+            });
+
+            // ==============================================
+            // 13. EVENTOS DE ELIMINAR (DELEGACIÓN)
+            // ==============================================
+            document.addEventListener('click', function(e) {
+                const deleteBtn = e.target.closest('.btn-delete-term');
+                if (deleteBtn) {
+                    e.preventDefault();
+                    deleteTerm(deleteBtn);
+                }
+            });
+
+            // ==============================================
+            // 14. INICIALIZACIÓN
+            // ==============================================
+            loadSavedData();
+            
+            document.querySelectorAll('.term-card.eliminado').forEach(card => {
+                card.classList.add('hidden');
+            });
+            
+            updateCounter();
+
+            console.log('🔍 Glosario de TI cargado con ' + document.querySelectorAll('.term-card:not(.eliminado)').length + ' términos.');
+            console.log('📝 Datos del estudiante: Jeferson R. Álvarez G. - UNETI');
+            console.log('🗑️ Haz clic en el ícono de la papelera para eliminar un término.');
+            console.log('🔍 Usa la barra de búsqueda para filtrar términos.');
+
+        })();
+    </script>
+
+</body>
+</html>
